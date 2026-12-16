@@ -602,7 +602,7 @@ const CELL_SIZE = 20;
 const ASCII_COLUMNS = 80;
 const DPR = 2;
 
-const CHAR_COLOR = "#555";
+const CHAR_COLOR = "#3e3e3e";
 const HOVER_COLOR = "#fff";
 const HOVER_CHAR_COLOR = "#000";
 
@@ -738,12 +738,13 @@ document.querySelectorAll("img.ascii-hand").forEach((image) => {
     initialized = true;
     const hand = setupHand(image);
     hands.push(hand);
-    // Layer interactive RGB-split effect on top of the ASCII canvas
+    // Layer interactive monochrome displacement effect on top of the ASCII canvas
     new InteractiveCursorEffect(wrapper, hand.canvas, {
       fit: "fill",
       mouseTarget: document.querySelector("footer"),
       displacement: 0.012,
-      aberration: 0.12,
+      aberration: 0,
+      hideSource: true,
     });
   };
   if (image.complete && image.naturalWidth) start();

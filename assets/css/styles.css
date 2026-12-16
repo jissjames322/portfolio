@@ -773,6 +773,10 @@ footer {
   opacity: 0.5;
 }
 
+.footer-hand-img canvas.interactive-effect-canvas {
+  opacity: 0.8;
+}
+
 .footer-content {
   position: absolute;
   top: 0;

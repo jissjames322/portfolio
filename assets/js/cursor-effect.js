@@ -96,8 +96,9 @@ export class InteractiveCursorEffect {
       });
     }
 
-    // Hide original <img> (canvas/video sources stay visible for their own renderers)
-    if (!this.isDynamic) {
+    // Hide original source element when requested (defaults to hiding static <img>)
+    const shouldHideSource = this.opts.hideSource ?? !this.isDynamic;
+    if (shouldHideSource) {
       this.source.style.opacity = "0";
     }
 
@@ -107,6 +108,20 @@ export class InteractiveCursorEffect {
     // ---- Shader material ----
     const d = this.opts.displacement;
     const a = this.opts.aberration;
+    const sampleLogic =
+      a > 0
+        ? `
+          vec2 split  = shift * ${a.toFixed(4)};
+
+          float r = texture2D(uTexture, vUv - shift + split).r;
+          float g = texture2D(uTexture, vUv + shift).g;
+          float b = texture2D(uTexture, vUv - shift - split).b;
+
+          gl_FragColor = vec4(r, g, b, 1.0);`
+        : `
+          vec4 color = texture2D(uTexture, vUv - shift);
+
+          gl_FragColor = vec4(color.rgb, 1.0);`;
 
     this.material = new THREE.ShaderMaterial({
       uniforms: {
@@ -128,13 +143,7 @@ export class InteractiveCursorEffect {
         void main() {
           vec4 offset = texture2D(uDataTexture, vUv);
           vec2 shift  = ${d.toFixed(4)} * offset.rg;
-          vec2 split  = shift * ${a.toFixed(4)};
-
-          float r = texture2D(uTexture, vUv - shift + split).r;
-          float g = texture2D(uTexture, vUv + shift).g;
-          float b = texture2D(uTexture, vUv - shift - split).b;
-
-          gl_FragColor = vec4(r, g, b, 1.0);
+          ${sampleLogic}
         }
       `,
     });
