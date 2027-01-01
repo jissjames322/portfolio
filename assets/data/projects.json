@@ -86,5 +86,23 @@
     "liveUrl": "#",
     "githubUrl": "https://github.com/jissjames322/acquisitions",
     "screenshot": ""
+  },
+  {
+    "id": "009",
+    "title": "Portlify",
+    "description": "An AI-powered SaaS portfolio studio built with our 4-member StarDown team (Aswin Sajeesh, AJITH Chandran, Jiss James, and Labi V Abraham) that turns PDF or DOCX resumes into hosted personal portfolio websites on *.portlify.site subdomains. Features AI-assisted resume parsing and content drafting via Google Gemini and Groq, customizable responsive templates, and a privacy-focused workflow powered by React, Vite, React Native (Expo), FastAPI, PostgreSQL, Redis, and Docker.",
+    "techStack": [
+      "React",
+      "Vite",
+      "React Native",
+      "Expo",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "liveUrl": "https://portlify.site/",
+    "githubUrl": "https://github.com/AJITH19233/Portlify-SaaS",
+    "screenshot": "assets/images/projects/portlify/portlify.webp"
   }
 ]
